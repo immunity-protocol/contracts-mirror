@@ -33,7 +33,7 @@ contract BatchDeploy is Script {
         vm.stopBroadcast();
 
         uint160 flags = uint160(Hooks.BEFORE_SWAP_FLAG);
-        bytes memory args = abi.encode(poolManager, IMirror(address(mirror)));
+        bytes memory args = abi.encode(poolManager, IMirror(address(mirror)), admin);
         (address expected, bytes32 hookSalt) = HookMiner.find(
             CREATE2_FACTORY,
             flags,
@@ -42,7 +42,7 @@ contract BatchDeploy is Script {
         );
 
         vm.startBroadcast();
-        hook = new ImmunityHook{salt: hookSalt}(poolManager, IMirror(address(mirror)));
+        hook = new ImmunityHook{salt: hookSalt}(poolManager, IMirror(address(mirror)), admin);
         vm.stopBroadcast();
 
         require(address(hook) == expected, "BatchDeploy: hook address mismatch");

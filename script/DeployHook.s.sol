@@ -22,9 +22,10 @@ contract DeployHook is Script {
     function run() external returns (ImmunityHook hook) {
         IPoolManager poolManager = IPoolManager(vm.envAddress("POOL_MANAGER"));
         IMirror mirror = IMirror(vm.envAddress("MIRROR_ADDRESS"));
+        address owner = vm.envAddress("HOOK_OWNER");
 
         uint160 flags = uint160(Hooks.BEFORE_SWAP_FLAG);
-        bytes memory args = abi.encode(poolManager, mirror);
+        bytes memory args = abi.encode(poolManager, mirror, owner);
         (address expected, bytes32 salt) = HookMiner.find(
             CREATE2_FACTORY,
             flags,
@@ -33,7 +34,7 @@ contract DeployHook is Script {
         );
 
         vm.startBroadcast();
-        hook = new ImmunityHook{salt: salt}(poolManager, mirror);
+        hook = new ImmunityHook{salt: salt}(poolManager, mirror, owner);
         vm.stopBroadcast();
 
         require(address(hook) == expected, "DeployHook: address mismatch");
