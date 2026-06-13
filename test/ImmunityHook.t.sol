@@ -38,11 +38,13 @@ contract ImmunityHookTest is Test {
     IPoolManager internal constant POOL_MANAGER_PLACEHOLDER =
         IPoolManager(0xE03A1074c86CFeDd5C142C4F04F1a1536e203543);
 
+    address internal owner = address(this);
+
     function setUp() public virtual {
         mockMirror = new MockMirror();
 
         uint160 flags = uint160(Hooks.BEFORE_SWAP_FLAG);
-        bytes memory args = abi.encode(POOL_MANAGER_PLACEHOLDER, IMirror(address(mockMirror)));
+        bytes memory args = abi.encode(POOL_MANAGER_PLACEHOLDER, IMirror(address(mockMirror)), owner);
         (address expected, bytes32 salt) = HookMiner.find(
             address(this),
             flags,
@@ -52,7 +54,7 @@ contract ImmunityHookTest is Test {
 
         vm.etch(address(POOL_MANAGER_PLACEHOLDER), hex"00");
 
-        hook = new ImmunityHook{salt: salt}(POOL_MANAGER_PLACEHOLDER, IMirror(address(mockMirror)));
+        hook = new ImmunityHook{salt: salt}(POOL_MANAGER_PLACEHOLDER, IMirror(address(mockMirror)), owner);
         assertEq(address(hook), expected, "mined address mismatch");
     }
 }
