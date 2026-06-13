@@ -3,9 +3,12 @@
     "name": "sepolia",
     "rpcUrl": "${SEPOLIA_RPC_URL}",
     "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
-    "mirror": "0x1be1Ec2F7E2230f9bB1Aa3d5589bB58F8DfD52c7",
-    "hook": "0xd3335F3d69e97C314350EDA63fB5Ba0163Dd0080",
-    "deployedAt": "2026-04-27T18:34:41Z"
+    "mirror": "0x6C65b6588B6FE02D33fDc090E6F5432e3Df62fba",
+    "hook": "0x49EcBd9c5913A978C6C00D41702A2BC9EF828080",
+    "poolId": "0x3da31e9c10d509506bc8bcc50867b6da38ea6820fd588c6736021210327a2cc9",
+    "token0": "0x1EE9A246758d97E583726F0f296dEea3d37C4eb8",
+    "token1": "0xC6dFD5fCb9EB7D210c5D3C5bAB1681094Adfa281",
+    "deployedAt": "2026-06-13T22:00:00Z"
   },
   "84532": {
     "name": "base-sepolia",
