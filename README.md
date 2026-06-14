@@ -1,20 +1,22 @@
-# immunity-contracts-mirror
+# 🧬 immunity-contracts-mirror
 
-Per-chain Mirror of the Immunity 0G Registry's antibody data, plus a
+Per-chain Mirror of the Immunity Registry's antibody data, plus a
 Uniswap v4 BeforeSwap hook that consults it.
 
-The Mirror is a read-optimized replica written by an off-chain relayer
-that listens to Registry events on 0G Galileo. The hook reverts swaps
+The canonical `ImmunityRegistry` lives on **Base** (Base Sepolia for testnet). The
+Mirror is a read-optimized replica written by an off-chain relayer that listens to
+Registry events on Base and replays the antibody set onto any execution chain, so
+on-chain consumers (like the hook) never round-trip to Base. The hook reverts swaps
 where `sender`, `tx.origin`, `token0`, or `token1` is flagged.
 
-The Mirror does **not** replicate 0G Storage data. Consumers that need
-the richer envelope follow `evidenceCid` to 0G Storage from any chain.
+The Mirror does **not** replicate the evidence envelopes. Consumers that need the
+richer envelope follow `evidenceCid` to **Lighthouse (IPFS)** from any chain.
 
 ## Layout
 
 ```
 src/
-  libraries/Antibody.sol      Shared struct + enums (must match 0G Registry)
+  libraries/Antibody.sol      Shared struct + enums (must match the Immunity Registry)
   interfaces/IMirror.sol      External surface
   Mirror.sol                  Per-chain replica
   ImmunityHook.sol            Uniswap v4 BEFORE_SWAP hook
@@ -89,8 +91,8 @@ overwrites the slot in place.
 
 ## Auxiliary event signatures
 
-These match the 0G Registry verbatim so per-type indexers see uniform
-shapes across 0G and every execution chain:
+These match the Immunity Registry verbatim so per-type indexers see uniform
+shapes across Base and every execution chain:
 
 ```solidity
 event AddressBlocked      (address indexed target,       bytes32 indexed keccakId, address indexed publisher);
